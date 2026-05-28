@@ -5,4 +5,5 @@ ClickLight.zip
 *.xcuserdata/
 DerivedData/
 .vscode/
+node_modules/
 dist/

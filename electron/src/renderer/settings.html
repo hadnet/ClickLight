@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClickLight Settings</title>
+    <link rel="stylesheet" href="./settings.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="sidebar" aria-label="Settings panes">
+        <button class="nav-item active" data-pane="general">General</button>
+        <button class="nav-item" data-pane="style">Visual Style</button>
+        <button class="nav-item" data-pane="events">Event Visibility</button>
+        <button class="nav-item" data-pane="menu">Menu Bar</button>
+        <button class="nav-item" data-pane="system">System</button>
+      </nav>
+      <section class="content">
+        <header class="pane-header">
+          <h1 id="pane-title">General</h1>
+          <p id="pane-subtitle">Toggle ClickLight and manage defaults.</p>
+        </header>
+
+        <section class="pane active" id="pane-general">
+          <div class="card row">
+            <div>
+              <h2>Enable ClickLight</h2>
+              <p>Show pulse highlights on every click.</p>
+            </div>
+            <label class="switch"><input type="checkbox" data-setting="isEnabled"><span></span></label>
+          </div>
+          <div class="card row">
+            <div>
+              <h2>Reset to Defaults</h2>
+              <p>Restore size, intensity, duration, color, and toggles.</p>
+            </div>
+            <button class="danger" id="reset">Reset</button>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-style">
+          <div class="card row">
+            <div>
+              <h2>Preview</h2>
+              <p>Show the current pulse style at the pointer.</p>
+            </div>
+            <button id="preview">Preview Pulse</button>
+          </div>
+          <div class="card">
+            <h2>Size</h2>
+            <p>How large the click pulse appears.</p>
+            <div class="segments" id="size-presets"></div>
+            <label class="slider-row">
+              <span>16</span>
+              <input type="range" min="16" max="240" step="1" data-setting="size">
+              <span>240</span>
+            </label>
+            <output id="size-output"></output>
+          </div>
+          <div class="card">
+            <h2>Intensity</h2>
+            <p>How bright the click pulse glows.</p>
+            <div class="segments" id="intensity-presets"></div>
+            <label class="slider-row">
+              <span>Subtle</span>
+              <input type="range" min="0.05" max="2" step="0.01" data-setting="intensity">
+              <span>Beacon</span>
+            </label>
+            <output id="intensity-output"></output>
+          </div>
+          <div class="card">
+            <h2>Duration</h2>
+            <p>How long each pulse stays visible.</p>
+            <div class="segments" id="duration-presets"></div>
+            <label class="slider-row">
+              <span>0.10s</span>
+              <input type="range" min="0.1" max="2" step="0.01" data-setting="duration">
+              <span>2.00s</span>
+            </label>
+            <output id="duration-output"></output>
+          </div>
+          <div class="card">
+            <h2>Color</h2>
+            <p>Tint applied to every pulse.</p>
+            <div class="color-row">
+              <span class="swatch" id="current-swatch"></span>
+              <select data-setting="colorPreset" id="color-preset"></select>
+              <input type="color" id="custom-color" aria-label="Custom Color">
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-events">
+          <div class="card stack" id="event-toggles"></div>
+        </section>
+
+        <section class="pane" id="pane-menu">
+          <div class="card row">
+            <div>
+              <h2>Show Menu Bar Text</h2>
+              <p>Display the ClickLight label next to the tray icon where the OS supports it.</p>
+            </div>
+            <label class="switch"><input type="checkbox" data-setting="showMenuBarText"><span></span></label>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-system">
+          <div class="card row">
+            <div>
+              <h2>Launch at Login</h2>
+              <p>Open ClickLight automatically after signing in.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="launch-at-login"><span></span></label>
+          </div>
+          <div class="card row">
+            <div>
+              <h2 id="capture-heading">Input Capture</h2>
+              <p id="capture-copy">ClickLight uses a native global mouse hook to observe clicks across the desktop.</p>
+            </div>
+            <button id="open-system-settings">Open Settings</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="./settings.js"></script>
+  </body>
+</html>

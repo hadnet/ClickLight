@@ -1,0 +1,59 @@
+{
+  "name": "clicklight-electron",
+  "version": "0.1.0",
+  "description": "Cross-platform Electron port of ClickLight.",
+  "main": "src/main/main.js",
+  "author": "Aurora Scharff",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/main/capture.js && node --check src/main/launch-at-login.js && node --check src/main/overlay-manager.js && node --check src/main/settings-store.js && node --check src/main/tray.js && node --check src/main/windows.js && node --check src/main/settings-preload.js && node --check src/main/overlay-preload.js && node --check src/renderer/overlay.js && node --check src/renderer/settings.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "39.8.6",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.aurorascharff.ClickLightElectron",
+    "productName": "ClickLight",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**",
+      "node_modules/node-gyp-build/**"
+    ],
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ]
+    }
+  }
+}
