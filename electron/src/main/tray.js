@@ -20,10 +20,19 @@ class TrayController {
   }
 
   start() {
+    this.stop();
     const icon = nativeImage.createFromPath(path.join(__dirname, "../../assets/ClickLight-icon.png"));
     this.tray = new Tray(icon.resize({ width: 18, height: 18 }));
     this.tray.setToolTip("ClickLight");
     this.rebuild();
+  }
+
+  stop() {
+    if (!this.tray) {
+      return;
+    }
+    this.tray.destroy();
+    this.tray = null;
   }
 
   rebuild() {

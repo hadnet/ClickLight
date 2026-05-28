@@ -8,6 +8,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
+    "icons": "./scripts/generate-icons.sh",
     "check": "node --check src/main/main.js && node --check src/main/capture.js && node --check src/main/launch-at-login.js && node --check src/main/overlay-manager.js && node --check src/main/settings-store.js && node --check src/main/tray.js && node --check src/main/windows.js && node --check src/main/settings-preload.js && node --check src/main/overlay-preload.js && node --check src/renderer/overlay.js && node --check src/renderer/settings.js",
     "dist": "electron-builder",
     "dist:linux": "electron-builder --linux",
@@ -36,19 +37,26 @@
     ],
     "mac": {
       "category": "public.app-category.utilities",
+      "icon": "assets/icon.icns",
       "target": [
         "dmg",
         "zip"
       ]
     },
     "win": {
+      "icon": "assets/icon.ico",
       "target": [
         "nsis",
         "portable"
       ]
     },
+    "nsis": {
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
     "linux": {
       "category": "Utility",
+      "icon": "assets/ClickLight-icon.png",
       "target": [
         "AppImage",
         "deb",

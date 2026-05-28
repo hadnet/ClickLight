@@ -22,6 +22,12 @@ npm install
 npm start
 ```
 
+The package icons are generated from the native app's source icon:
+
+```bash
+npm run icons
+```
+
 Run syntax checks:
 
 ```bash

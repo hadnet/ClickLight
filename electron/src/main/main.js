@@ -68,6 +68,9 @@ app.whenReady().then(() => {
 });
 
 app.on("before-quit", () => {
+  if (trayController) {
+    trayController.stop();
+  }
   if (captureManager) {
     captureManager.stop();
   }
